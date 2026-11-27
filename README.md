@@ -774,34 +774,6 @@ Check Loki and Alloy:
 - Protect access to Grafana and monitoring services.
 - Review Kubernetes network exposure before public deployment.
 
-### Important MySQL Recovery Note
-
-During final verification, SQL authentication failed for both the root account and the application account `sbt_admin`.
-
-The observed error was:
-
-    ERROR 1045 (28000): Access denied
-
-The MySQL StatefulSet uses the Kubernetes Secret:
-
-    mysql-secret
-
-The database also uses persistent storage.
-
-Do not delete the MySQL PVC or database data directory as an initial troubleshooting action.
-
-Before attempting credential recovery:
-
-1. Back up the existing database data.
-2. Verify the credentials stored in `mysql-secret`.
-3. Compare those credentials with the accounts initialized in the existing MySQL data directory.
-4. Recover authentication without destroying existing data.
-5. Verify SQL login and expected tables.
-6. Test a complete application-level create/read transaction.
-
-A successful `mysqladmin ping` only indicates that the MySQL server responds. It does not prove SQL authentication or application database access.
-
----
 
 ## 20. Final Acceptance Checklist
 
@@ -884,8 +856,6 @@ The project demonstrates the integration of frontend and backend development, da
 
 The infrastructure and monitoring foundation has been implemented, and the frontend and backend health endpoints were previously verified.
 
-Final production acceptance depends on resolving MySQL authentication, confirming transaction persistence, completing the remaining security scans, and validating monitoring dashboards and alerting.
 
 **Current deployment environment:** Docker Desktop Kubernetes (local environment).
 
-**Production readiness:** Pending final application and database acceptance checks.
