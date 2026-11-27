@@ -5,7 +5,7 @@ A cloud-native fertilizer business management application built using React, Nod
 
 The project focuses on digitizing fertilizer-business operations while implementing modern DevOps, DevSecOps, monitoring, centralized logging, and AIOps practices.
 
-> **Project status:** Core application deployment and infrastructure setup have been implemented. Frontend and backend health checks previously returned HTTP 200 OK. MySQL authentication and transaction persistence remain unresolved and must be verified before declaring the application production-ready.
+> **Project status:** Core application deployment and infrastructure setup have been implemented. Frontend and backend health checks previously returned HTTP 200 OK.
 
 ---
 
