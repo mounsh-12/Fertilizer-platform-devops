@@ -1,80 +1,27 @@
-cat > .gitignore <<'EOF'
-# Environment variables and secrets
+node_modules/
+**/node_modules/
+
 .env
 .env.*
 !.env.example
 
-# Dependencies
-node_modules/
-frontend/node_modules/
-backend/node_modules/
+dist/
+build/
+coverage/
 
-# Build output
-frontend/dist/
-backend/dist/
-
-# Generated files
-backend/uploads/
-uploads/
 *.log
 logs/
 
-# Operating system
 .DS_Store
 
-# Editors
 .vscode/
 .idea/
 
-# Temporary files
-*.tmp
-*.swp
-EOF*.zip
-
-
-# Database backups
-backups/
-*.sql
-*.sql.gz
-
-
-# Database credentials
-mysql.env
-backups/
-*.sql
-*.sql.gz
-# Environment and secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-monitoring/mysql-exporter/.my.cnf
-
-# Python
-venv/
-__pycache__/
-*.pyc
-
-# AIOps generated data
-aiops/metrics_history.csv
-aiops/anomaly_model.joblib
-aiops/aiops.log
-aiops/incident_report.txt
-
-# Logs
-*.log
-
-# Terraform
-infrastructure/terraform/.terraform/
-infrastructure/terraform/*.tfstate
-infrastructure/terraform/*.tfstate.*
-infrastructure/terraform/*.tfplan
-infrastructure/terraform/.terraform.lock.hcl
-
-# Terraform local files and sensitive state
-**/.terraform/*
+.terraform/
 *.tfstate
 *.tfstate.*
-*.tfvars
-!*.tfvars.example
+*.tfplan
+
+__pycache__/
+.venv/
+venv/
